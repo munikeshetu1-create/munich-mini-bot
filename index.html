@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>munich.mini.bot — Munich Music Player</title>
+  <title>munich.mini.bot — Munich Music Player & Owner Dashboard</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       --bg: #0B0D12;
-      --card: rgba(22, 26, 36, 0.88);
+      --card: rgba(22, 26, 36, 0.9);
       --gold: #F5B82E;
       --gold-soft: rgba(245, 184, 46, 0.16);
       --text: #F4F6FA;
@@ -29,7 +29,7 @@
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 12px 14px;
-      background: rgba(11, 13, 18, 0.9);
+      background: rgba(11, 13, 18, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -45,15 +45,18 @@
     button {
       cursor: pointer; border: 1px solid var(--border);
       background: var(--card); color: var(--text);
-      border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600;
     }
     button.gold { background: var(--gold); color: #0B0D12; border-color: var(--gold); }
+    button.ok { background: rgba(34, 197, 94, 0.16); border-color: var(--ok); color: #86EFAC; }
+    button.err { background: rgba(239, 68, 68, 0.16); border-color: var(--err); color: #FCA5A5; }
     main { padding: 14px; max-width: 720px; margin: 0 auto; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 12px;
       backdrop-filter: blur(10px);
     }
+    .card h3 { margin: 0 0 10px; color: var(--gold); font-size: 14px; }
     .hero h2 { margin: 0 0 6px; font-size: 18px; color: var(--gold); }
     .hero p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -68,9 +71,9 @@
     .stat b { display: block; font-size: 18px; color: var(--gold); }
     .stat span { font-size: 11px; color: var(--muted); }
     .pill {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 10px 12px; border-radius: 12px; background: #0E1118;
-      border: 1px solid var(--border); margin-bottom: 8px; font-size: 13px;
+      border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
     }
     .view { display: none; }
     .view.active { display: block; }
@@ -113,8 +116,8 @@
     <!-- HOME -->
     <section id="view-home" class="view active">
       <div class="card hero">
-        <h2 data-i18n="hero_title">MUNICH MUSIC PLAYER</h2>
-        <p data-i18n="hero_sub">ሙዚቃ፣ Shazam፣ ያለ Watermark TikTok/IG እና YouTube/Spotify ሊንክ በአንድ ቦታ።</p>
+        <h2>MUNICH MUSIC PLAYER</h2>
+        <p>ሙዚቃ፣ Shazam፣ ያለ Watermark TikTok/IG እና YouTube/Spotify ሊንክ በአንድ ቦታ።</p>
         <input id="qInput" placeholder="የዘፈን ስም ወይም ሊንክ ያስገቡ..." />
         <div class="row">
           <button class="gold" onclick="sendAction('search', { query: val('qInput') })">🔎 ፈልግ / Search</button>
@@ -124,7 +127,7 @@
         </div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 8px;color:var(--gold);font-size:14px;">⚡ Quick Tools</h3>
+        <h3>⚡ Quick Tools</h3>
         <div class="grid-2">
           <button onclick="sendAction('tiktok_ig')">🎬 TikTok / IG (No WM)</button>
           <button onclick="sendAction('yt_sp')">🔗 YouTube / Spotify</button>
@@ -137,7 +140,7 @@
     <!-- LEADERBOARD -->
     <section id="view-top" class="view">
       <div class="card">
-        <h3 style="margin:0 0 10px;color:var(--gold);">🏆 Top Played & Referrals</h3>
+        <h3>🏆 Top Played & Referrals</h3>
         <div class="pill"><span>🥇 1. Teddy Afro — Mix</span><b>▶ 420</b></div>
         <div class="pill"><span>🥈 2. Ethio-Jazz Chill</span><b>▶ 315</b></div>
         <div class="pill"><span>🥉 3. Afrobeats Party</span><b>▶ 280</b></div>
@@ -147,7 +150,7 @@
     <!-- VIP / WALLET -->
     <section id="view-vip" class="view">
       <div class="card">
-        <h3 style="margin:0 0 8px;color:var(--gold);">💎 VIP Top Up</h3>
+        <h3>💎 VIP Top Up</h3>
         <select id="payMethod">
           <option value="Telebirr">📱 Telebirr</option>
           <option value="CBE Birr">🏦 CBE Birr</option>
@@ -160,7 +163,7 @@
     <!-- DOWNLOADS & 18 CATEGORIES -->
     <section id="view-dl" class="view">
       <div class="card">
-        <h3 style="margin:0 0 8px;color:var(--gold);">🎼 18 Categories</h3>
+        <h3>🎼 18 Categories</h3>
         <div id="catGrid" class="grid-2"></div>
       </div>
     </section>
@@ -168,7 +171,7 @@
     <!-- PROFILE & REFERRAL -->
     <section id="view-profile" class="view">
       <div class="card">
-        <h3 style="margin:0 0 8px;color:var(--gold);">👤 Profile & Referral</h3>
+        <h3>👤 Profile & Referral</h3>
         <p id="userInfo" style="font-size:13px;color:var(--muted);">User: Guest</p>
         <input id="refLink" readonly />
         <div class="row">
@@ -182,26 +185,70 @@
       </div>
     </section>
 
-    <!-- BOT OWNER DASHBOARD -->
+    <!-- 👑 BOT OWNER WEB DASHBOARD -->
     <section id="view-owner" class="view">
       <div class="card">
-        <h3 style="margin:0 0 10px;color:var(--gold);">👑 Bot Owner Dashboard</h3>
-        <div class="grid-4" style="margin-bottom:10px;">
-          <div class="stat"><b>—</b><span>Total Users</span></div>
-          <div class="stat"><b>—</b><span>Live (15m)</span></div>
-          <div class="stat"><b>—</b><span>Active VIP</span></div>
-          <div class="stat"><b>—</b><span>Cache</span></div>
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;">👑 Bot Owner Dashboard</h3>
+          <button onclick="sendAction('adm_refresh_stats')">🔄 Refresh Stats</button>
         </div>
+        <div class="grid-4">
+          <div class="stat"><b id="stUsers">—</b><span>Total Users</span></div>
+          <div class="stat"><b id="stLive">—</b><span>Live (15m)</span></div>
+          <div class="stat"><b id="stVip">—</b><span>Active VIP</span></div>
+          <div class="stat"><b id="stCache">—</b><span>Cache</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ System Toggles & Promo Interval</h3>
         <div class="grid-2" style="margin-bottom:10px;">
           <button onclick="sendAction('adm_toggle', { key: 'force_join' })">🔒 Force Join</button>
           <button onclick="sendAction('adm_toggle', { key: 'auto_promo' })">⏱ Auto-Promo</button>
           <button onclick="sendAction('adm_toggle', { key: 'enforce_limit' })">🎁 3/Day Limit</button>
           <button onclick="sendAction('adm_toggle', { key: 'maintenance_mode' })">🛠 Maintenance</button>
         </div>
+        <select id="promoInt">
+          <option value="15">⏱ Every 15 Minutes</option>
+          <option value="30">⏱ Every 30 Minutes</option>
+          <option value="60" selected>⏱ Every 1 Hour</option>
+          <option value="180">⏱ Every 3 Hours</option>
+          <option value="360">⏱ Every 6 Hours</option>
+          <option value="720">⏱ Every 12 Hours</option>
+          <option value="1440">⏱ Every 24 Hours</option>
+        </select>
+        <button class="gold" onclick="sendAction('adm_set_promo_interval', { minutes: Number(val('promoInt')) })">💾 Save Promo Interval</button>
+      </div>
+
+      <div class="card">
+        <h3>💎 VIP Approval (Quick Action)</h3>
+        <input id="vipUid" placeholder="User Telegram ID (e.g. 123456789)" />
+        <input id="vipDays" type="number" value="30" placeholder="Days (e.g. 30)" />
+        <div class="row">
+          <button class="ok" onclick="sendAction('adm_vip_approve', { target_id: val('vipUid'), days: Number(val('vipDays') || 30) })">✅ Approve VIP</button>
+          <button class="err" onclick="sendAction('adm_vip_reject', { target_id: val('vipUid') })">❌ Reject / Revoke</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📢 Broadcast & Promo</h3>
         <textarea id="bcastText" rows="3" placeholder="Broadcast message to users & @MunichTech_Music..."></textarea>
         <div class="row">
           <button class="gold" onclick="sendAction('adm_broadcast', { target: 'all', text: val('bcastText') })">🚀 Broadcast All</button>
           <button onclick="sendAction('adm_broadcast', { target: 'channel', text: val('bcastText') })">📢 Channel Only</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🛡 Role Management</h3>
+        <input id="roleUid" placeholder="Telegram User ID" />
+        <select id="roleType">
+          <option value="super_admin">Super Admin</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div class="row">
+          <button class="ok" onclick="sendAction('adm_role_add', { target_id: val('roleUid'), role: val('roleType') })">➕ Add Role</button>
+          <button class="err" onclick="sendAction('adm_role_remove', { target_id: val('roleUid'), role: val('roleType') })">➖ Remove Role</button>
         </div>
       </div>
     </section>
