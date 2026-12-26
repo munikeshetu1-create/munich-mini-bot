@@ -258,7 +258,15 @@
     function sendAction(action, payload = {}) {
       const data = JSON.stringify({ app: "munich.mini.bot", action, lang, payload });
       if (tg && typeof tg.sendData === "function") {
+        try { tg.HapticFeedback?.impactOccurred("medium"); } catch (e) {}
         tg.sendData(data);
+        try {
+          tg.showPopup?.({
+            title: "munich.mini.bot",
+            message: lang === "am" ? "ትዕዛዙ ወደ @munich_v1_bot ተልኳል..." : "Sent to @munich_v1_bot...",
+            buttons: [{ type: "close" }]
+          });
+        } catch (e) {}
       } else {
         toast("Sent: " + action);
       }
@@ -266,8 +274,16 @@
 
     function copyRef() {
       const el = document.getElementById("refLink");
-      navigator.clipboard?.writeText(el.value);
-      toast("Referral link copied!");
+      const text = el ? el.value : "";
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      } else if (el) {
+        el.select();
+        try { document.execCommand("copy"); } catch (e) {}
+      }
+      try { tg?.HapticFeedback?.notificationOccurred("success"); } catch (e) {}
+      toast(lang === "am" ? "Referral ሊንክ ተቀድቷል!" : "Referral link copied!");
     }
 
     function toast(msg) {
