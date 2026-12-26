@@ -496,7 +496,7 @@
     if (tg) { tg.ready(); tg.expand(); }
 
     const API_KEY = "munich_api_base_url";
-    let apiBase = (localStorage.getItem(API_KEY) || "").trim().replace(/\/+$/, "");
+    let apiBase = (localStorage.getItem(API_KEY) || "https://own-newfoundland-replacement-delivered.trycloudflare.com").trim().replace(/\/+$/, "");
 
     const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || { id: 0, first_name: "Munik" };
     document.getElementById("profileBtn").textContent = `${user.first_name || "Munik"} ▾`;
